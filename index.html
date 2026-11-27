@@ -131,6 +131,47 @@ nav .btn{min-height:42px;padding:0 18px}
 .steps div::before{counter-increment:s;content:counter(s);position:absolute;top:-17px;left:0;width:32px;height:32px;border-radius:50%;background:var(--org);color:#14273d;display:grid;place-items:center;font-weight:700;font-size:14px}
 .steps h3{margin-top:12px;font-size:20px}.steps p{color:var(--mute);margin-top:8px;font-size:15px}
 @media(max-width:900px){.steps{grid-template-columns:1fr 1fr;row-gap:40px}}@media(max-width:520px){.steps{grid-template-columns:1fr}}
+.flow{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,72px);margin-top:44px;align-items:start}
+.stage,.fs-scn{border-radius:28px;overflow:hidden;background:radial-gradient(120% 90% at 20% 0%,#2f7fc1,#17426e 60%,#0f3155);box-shadow:0 30px 60px -30px rgba(10,30,60,.55)}
+.stage{position:sticky;top:110px;aspect-ratio:4/3}
+.scn{position:absolute;inset:0;opacity:0;transform:scale(1.05);transition:opacity .6s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.scn.act{opacity:1;transform:none}
+.scn svg,.fs-scn svg{width:100%;height:100%;display:block}
+.fsteps{list-style:none;margin:0;padding:0 0 0 56px;position:relative}
+.fsteps::before,.fsteps::after{content:"";position:absolute;left:19px;top:18px;width:3px;border-radius:3px;z-index:0}
+.fsteps::before{bottom:18px;background:var(--line)}
+.fsteps::after{height:calc((100% - 36px)*var(--fp,0));background:linear-gradient(#2f7fc1,#f39a4a)}
+.fs{position:relative;z-index:1;min-height:46vh;padding:4px 0 40px;opacity:.35;transform:translateX(0);transition:opacity .5s,transform .5s;cursor:pointer}
+.fs:last-child{min-height:30vh}
+.fs.act{opacity:1;transform:translateX(6px)}
+.node{position:absolute;left:-56px;top:0;width:41px;height:41px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:2px solid var(--line);font-weight:800;z-index:1;transition:background .4s,border-color .4s,color .4s,box-shadow .4s}
+.fs.done .node{background:#2f7fc1;border-color:#2f7fc1;color:#fff}
+.fs.act .node{background:var(--org);border-color:var(--org);color:#14273d;animation:nodep 1.8s ease-out infinite}
+@keyframes nodep{0%{box-shadow:0 0 0 0 rgba(243,154,74,.55)}100%{box-shadow:0 0 0 16px rgba(243,154,74,0)}}
+.fs small{display:block;font-weight:700;color:var(--teal);font-size:13px;margin-top:8px}
+.fs h3{font-size:clamp(24px,2.6vw,32px);margin:4px 0 10px}
+.fs p{color:var(--mute);max-width:44ch}
+.fs-scn{display:none}
+@media(max-width:860px){.flow{grid-template-columns:1fr}.stage{display:none}.fs,.fs:last-child{min-height:0;opacity:1;transform:none;padding-bottom:34px}.fs-scn{display:block;aspect-ratio:4/3;border-radius:20px;margin:16px 0 6px}}
+.scn *,.fs-scn *{transform-box:fill-box}
+.s-bob{animation:sBob 2.6s ease-in-out infinite}@keyframes sBob{50%{transform:translateY(-3px)}}
+.s-tape{transform-origin:0 50%;animation:sTape 4s ease-in-out infinite}
+@keyframes sTape{0%,8%{transform:scaleX(0)}45%,85%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+.s-pop{transform-origin:50% 100%;animation:sPop 4s ease-out infinite}
+@keyframes sPop{0%,42%{opacity:0;transform:scale(.5)}52%,85%{opacity:1;transform:none}95%,100%{opacity:0}}
+.s-chk,.s-draw{stroke-dasharray:1;animation:sDraw 4s ease-in-out infinite}.s-draw{animation-duration:5s}
+@keyframes sDraw{0%,12%{stroke-dashoffset:1}50%,88%{stroke-dashoffset:0}100%{stroke-dashoffset:1}}
+.s-sw{transform-origin:50% 50%;animation:sSw 2.4s ease-in-out infinite}@keyframes sSw{50%{transform:scale(1.35)}}
+.s-paper{animation:sPaper 5s cubic-bezier(.2,.8,.2,1) infinite}
+@keyframes sPaper{0%{transform:translateY(70px);opacity:0}25%,88%{transform:none;opacity:1}100%{transform:none;opacity:0}}
+.s-ln{transform-origin:0 50%;animation:sLn 5s ease-out infinite}@keyframes sLn{0%,22%{transform:scaleX(0)}40%,100%{transform:scaleX(1)}}
+.s-tile{animation:sTile 4.5s cubic-bezier(.3,1.5,.5,1) infinite}
+@keyframes sTile{0%,8%{transform:translateY(-40px);opacity:0}28%,88%{transform:none;opacity:1}100%{opacity:0}}
+.s-paint{transform-origin:0 50%;animation:sPaint 6s linear infinite}@keyframes sPaint{0%{transform:scaleX(0)}80%,95%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+.s-roll{animation:sRoll .8s ease-in-out infinite alternate}@keyframes sRoll{from{transform:translateY(-14px)}to{transform:translateY(14px)}}
+.s-key{transform-origin:50% 50%;animation:sKey 2s ease-in-out infinite}@keyframes sKey{0%,100%{transform:translateY(0) rotate(-10deg)}50%{transform:translateY(-7px) rotate(10deg)}}
+.s-conf{animation:sConf 3.4s linear infinite}@keyframes sConf{from{transform:translateY(-30px) rotate(0)}to{transform:translateY(240px) rotate(540deg);opacity:0}}
+.s-glow{animation:glow 3s ease-in-out infinite alternate}
 .approvals{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
 .approvals span{padding:10px 18px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-weight:600}
 /* social */
@@ -283,14 +324,8 @@ footer p{opacity:.75;font-size:14px}
 
 <section class="band alt" id="process"><div class="wrap">
   <h2 class="rev">How we work</h2>
-  <p class="lead rev">Clear steps, one point of contact, fixed timelines.</p>
-  <div class="steps rev">
-    <div><h3>Site visit</h3><p>We visit your space, take measurements and listen to how you live.</p></div>
-    <div><h3>Concept and 3D</h3><p>Mood boards and photo-real 3D renders so you see it before we build.</p></div>
-    <div><h3>Quote in AED</h3><p>A line-by-line quotation with materials, timeline and payment stages.</p></div>
-    <div><h3>Approvals and build</h3><p>We file the permits, then our crews and joinery workshop get to work.</p></div>
-    <div><h3>Handover</h3><p>Snagging, deep clean and styling, then the keys are yours.</p></div>
-  </div>
+  <p class="lead rev">Five clear steps and one point of contact, from the first visit to the day we hand you the keys.</p>
+  <div class="flow"><div class="stage" id="stage" aria-hidden="true"></div><ol class="fsteps" id="fsteps"></ol></div>
   <div class="approvals rev"><span>Dubai Municipality</span><span>DDA</span><span>Trakhees</span><span>Nakheel</span><span>Emaar community NOC</span><span>DEWA</span><span>Civil Defence</span></div>
 </div></section>
 
@@ -451,13 +486,82 @@ co.observe(document.querySelector('.stats'));
 if(!reduce)for(const m of document.querySelectorAll('.mag')){m.addEventListener('pointermove',e=>{const r=m.getBoundingClientRect();m.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.2}px,${(e.clientY-r.top-r.height/2)*.3}px)`});m.addEventListener('pointerleave',()=>m.style.transform='')}
 // nav
 const nav=document.getElementById('nav');const onS=()=>nav.classList.toggle('solid',scrollY>40);addEventListener('scroll',onS,{passive:true});onS();
+// ---------- How we work: animated scenes ----------
+const SK='#f2c79b',BL='#2f6fae',OR='#f39a4a';
+const BOX=`<g fill="#fff" opacity=".25">${[[24,28],[372,46],[58,286],[352,288],[16,150],[386,172],[204,16],[300,20]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.7"/>`).join('')}</g>
+<rect x="40" y="36" width="320" height="236" rx="20" fill="#0a2038" opacity=".35"/>
+<path d="M50 40h300v172H50Z" fill="#eef4fb"/><path d="M50 212h300l18 52H32Z" fill="#dcc6a6"/><path d="M50 212h300v3H50Z" fill="#000" opacity=".08"/>`;
+const arm=(x,y,c='')=>`<g class="${c}"><path d="M7 -65L${x} ${y}" stroke="${BL}" stroke-width="7" stroke-linecap="round"/><circle cx="${x}" cy="${y}" r="4.2" fill="${SK}"/></g>`;
+const legs=(c)=>`<rect x="-9" y="-34" width="7" height="32" rx="3" fill="${c}"/><rect x="2" y="-34" width="7" height="32" rx="3" fill="${c}"/><rect x="-12" y="-5" width="11" height="6" rx="2" fill="#3a2a20"/><rect x="1" y="-5" width="11" height="6" rx="2" fill="#3a2a20"/>`;
+const face=`<circle cy="-84" r="11" fill="${SK}"/><circle cx="4.5" cy="-85" r="1.5" fill="#2a1d14"/><path d="M2 -79.5q3.2 2.4 6.4 0" stroke="#2a1d14" stroke-width="1.3" fill="none" stroke-linecap="round"/>`;
+const man=(x,y,a,flip)=>`<g transform="translate(${x} ${y})${flip?' scale(-1 1)':''}"><g class="s-bob">${legs('#1f4670')}
+<path d="M-6 -66L-11 -42" stroke="#24588f" stroke-width="7" stroke-linecap="round"/><circle cx="-11" cy="-42" r="4" fill="${SK}"/>
+<rect x="-13" y="-73" width="26" height="43" rx="9" fill="${BL}"/><rect x="-13" y="-58" width="26" height="4" fill="${OR}"/>
+${face}<path d="M-13 -87a13 12 0 0 1 26 0Z" fill="${OR}"/><rect x="-15" y="-88.5" width="31" height="4" rx="2" fill="#e07f2c"/>${a}</g></g>`;
+const client=(x,y,a)=>`<g transform="translate(${x} ${y}) scale(-1 1)"><g class="s-bob" style="animation-delay:-1.2s">${legs('#3b3f52')}
+<rect x="-13" y="-73" width="26" height="43" rx="9" fill="#e8d6bd"/>${face}<path d="M-11.5 -86a11.5 11 0 0 1 23 0c-4-3-8-4-12-3.5c-4 .5-8 2-11 3.5Z" fill="#3a2a20"/>
+<g><path d="M7 -65L${a[0]} ${a[1]}" stroke="#e8d6bd" stroke-width="7" stroke-linecap="round"/><circle cx="${a[0]}" cy="${a[1]}" r="4.2" fill="${SK}"/></g></g></g>`;
+const chk=(x,y,d)=>`<path class="s-chk" pathLength="1" d="M${x} ${y}l4 4 8-9" stroke="#2e9e63" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" style="animation-delay:${d}s"/>`;
+const SCN=[
+// 1 site visit
+BOX+`<path d="M226 150V96a28 28 0 0 1 56 0v54" fill="#d7e6f5" stroke="#b9cfe6" stroke-width="3"/>
+<g transform="translate(282 62)"><rect width="50" height="64" rx="6" fill="#fff" stroke="#c7d5e5" stroke-width="2"/><rect x="15" y="-5" width="20" height="9" rx="3" fill="#9aa9b9"/>
+${[14,30,46].map((y,i)=>`<rect x="8" y="${y-6}" width="9" height="9" rx="2" fill="none" stroke="#9aa9b9" stroke-width="1.5"/><rect x="21" y="${y-3}" width="21" height="3.5" rx="1.5" fill="#d6e0ec"/>${chk(8.5,y-3.5,i*.35)}`).join('')}</g>
+<rect class="s-tape" x="154" y="193" width="180" height="7" rx="1" fill="#f5c542"/><path class="s-tape" d="M156 196.5H334" stroke="#8a6a10" stroke-width="5" stroke-dasharray="1 8"/>
+<rect x="138" y="186" width="18" height="18" rx="4" fill="${OR}"/><circle cx="147" cy="195" r="4" fill="#fff" opacity=".6"/>
+<g class="s-pop"><rect x="210" y="156" width="66" height="26" rx="13" fill="#17426e"/><text x="243" y="174" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="800" font-size="13" fill="#fff">4.20 m</text></g>`
++man(112,252,arm(28,-58)),
+// 2 design and materials
+BOX+`<g transform="translate(62 62)"><rect width="74" height="42" rx="9" fill="#fff" stroke="#c7d5e5" stroke-width="2"/>${['#2f6fae','#f39a4a','#e8d6bd','#5d8a5a'].map((c,i)=>`<circle class="s-sw" cx="${15+i*15}" cy="21" r="6" fill="${c}" style="animation-delay:${i*.3}s"/>`).join('')}</g>
+<path d="M196 182L184 262M318 182L330 262" stroke="#9b6a45" stroke-width="5" stroke-linecap="round"/>
+<rect x="166" y="56" width="180" height="128" rx="8" fill="#fff" stroke="#cbd8e6" stroke-width="2"/>
+<g fill="none" stroke="${BL}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<path class="s-draw" pathLength="1" d="M180 166H332"/><path class="s-draw" pathLength="1" d="M232 166V114a26 26 0 0 1 52 0v52" style="animation-delay:.3s"/>
+<path class="s-draw" pathLength="1" d="M190 166v-18h48v18M194 148v-9h40v9" style="animation-delay:.6s;stroke:${OR}"/><path class="s-draw" pathLength="1" d="M314 166v-22M314 150c-9-4-9-13 0-15c9 2 9 11 0 15" style="animation-delay:.9s;stroke:#5d8a5a"/></g>`
++man(114,252,arm(34,-92)+`<path d="M34 -92l8 -8" stroke="#e07f2c" stroke-width="3" stroke-linecap="round"/>`),
+// 3 quote
+BOX+`<rect x="80" y="196" width="210" height="10" rx="3" fill="#9b6a45"/><rect x="94" y="206" width="8" height="56" fill="#8a5a3b"/><rect x="268" y="206" width="8" height="56" fill="#8a5a3b"/>
+<g><rect x="96" y="164" width="28" height="32" rx="4" fill="#1c2530"/><rect x="100" y="168" width="20" height="8" rx="1.5" fill="#9fd3a4"/>${[0,1,2].map(r=>[0,1,2].map(c=>`<rect x="${101+c*7}" y="${180+r*5}" width="4.5" height="3" rx="1" fill="#5b6876"/>`).join('')).join('')}</g>
+<g class="s-paper"><rect x="138" y="70" width="108" height="126" rx="6" fill="#fff" stroke="#d6e0ec" stroke-width="2"/><rect x="150" y="82" width="44" height="9" rx="3" fill="${BL}"/>
+${[102,116,130,144].map((y,i)=>`<rect class="s-ln" x="150" y="${y}" width="${[82,70,78,60][i]}" height="5" rx="2" fill="#d6e0ec" style="animation-delay:${i*.15}s"/>`).join('')}
+<rect x="150" y="160" width="84" height="22" rx="5" fill="#fdebd9"/><text x="157" y="175" font-family="Manrope,sans-serif" font-weight="800" font-size="11" fill="#b8621c">AED</text><rect class="s-ln" x="184" y="168" width="42" height="6" rx="2" fill="#f39a4a" style="animation-delay:.7s"/>
+<circle cx="246" cy="72" r="14" fill="#2e9e63"/><path class="s-chk" pathLength="1" d="M239 72l5 5 9-10" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" style="animation-duration:5s"/></g>`
++man(318,252,arm(16,-98)+`<rect x="12" y="-110" width="5" height="9" rx="2.5" fill="${SK}"/>`,true),
+// 4 work begins
+BOX+`<rect class="s-paint" x="196" y="64" width="152" height="148" fill="#9cc7ee"/>
+${[0,1,2,3,4,5].map(i=>`<rect class="s-tile" x="${54+i*49}" y="44" width="45" height="16" rx="2" fill="#fff" stroke="#c4d3e4" stroke-width="1.5" style="animation-delay:${i*.22}s"/>`).join('')}
+<path d="M146 262L158 116M184 262L196 116" stroke="#c98b3c" stroke-width="5" stroke-linecap="round"/>${[236,210,184,158,132].map(y=>`<path d="M${146+(262-y)*.082} ${y}H${184+(262-y)*.082}" stroke="#c98b3c" stroke-width="4"/>`).join('')}
+<rect x="250" y="236" width="30" height="26" rx="4" fill="${OR}"/><ellipse cx="265" cy="237" rx="15" ry="4" fill="#9cc7ee"/><path d="M252 240q13 -18 26 0" stroke="#7a5a40" stroke-width="2" fill="none"/>`
++man(170,210,`<g class="s-roll"><path d="M7 -65L26 -74" stroke="${BL}" stroke-width="7" stroke-linecap="round"/><circle cx="27" cy="-74" r="4.2" fill="${SK}"/><path d="M27 -74L38 -84" stroke="#5b6876" stroke-width="3"/><rect x="34" y="-104" width="11" height="42" rx="5" fill="${OR}"/></g>`),
+// 5 handover
+BOX+`<path d="M168 196V112a40 40 0 0 1 80 0v84Z" fill="#a9cdee"/><g fill="#5f8fbf">${[[178,170,10,26],[192,160,8,36],[206,124,5,72],[216,150,10,46],[230,166,12,30]].map(([x,y,w,h])=>`<rect x="${x}" y="${y}" width="${w}" height="${h}"/>`).join('')}</g>
+<path d="M164 198V112a44 44 0 0 1 88 0v86" fill="none" stroke="#7a5a40" stroke-width="5"/>
+<rect x="262" y="198" width="86" height="40" rx="12" fill="${BL}"/><rect x="262" y="186" width="86" height="24" rx="10" fill="#24588f"/><rect x="272" y="192" width="22" height="15" rx="5" fill="${OR}"/><rect x="316" y="192" width="22" height="15" rx="5" fill="#e8d6bd"/>
+<path d="M66 240h20l-3 20h-14Z" fill="${OR}"/><g fill="#4f7a4a"><ellipse cx="76" cy="220" rx="6" ry="20"/><ellipse cx="65" cy="228" rx="4.5" ry="14" transform="rotate(-25 65 228)"/><ellipse cx="87" cy="228" rx="4.5" ry="14" transform="rotate(25 87 228)"/></g>
+<circle class="s-glow" cx="300" cy="80" r="34" fill="#fff2d6"/><path d="M300 40v26" stroke="#7a5a40" stroke-width="2"/><path d="M288 66h24l-4 12h-16Z" fill="${OR}"/>
+${[[70,0,OR],[110,.6,BL],[150,1.4,'#f5c542'],[190,.3,OR],[230,1,'#5fb8f5'],[270,1.8,'#f5c542'],[310,.8,OR],[340,2.2,BL],[90,2.6,'#5fb8f5'],[250,2.9,OR]].map(([x,d,c])=>`<rect class="s-conf" x="${x}" y="40" width="6" height="10" rx="1.5" fill="${c}" style="animation-delay:${d}s;animation-duration:${3+(x%5)*.3}s"/>`).join('')}`
++man(128,256,arm(26,-50))+client(204,256,[24,-52])+`<g class="s-key"><circle cx="164" cy="204" r="6.5" fill="none" stroke="#f5c542" stroke-width="3.4"/><path d="M170 204h16v5M180 204v4" stroke="#f5c542" stroke-width="3.4" fill="none" stroke-linecap="round"/></g>`
+].map(x=>`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet">${x}</svg>`);
+const STEPS=[['Site visit','We visit your villa, apartment or office, take exact measurements and listen to what you need.'],
+['Design and materials','We suggest layouts, colours and finishes, and show you real samples of gypsum, flooring, tiles and wood.'],
+['Clear quote in AED','A line-by-line quotation with materials, timeline and payment stages, so there are no surprises.'],
+['Work begins','Our team handles ceilings, partitions, flooring, painting and woodwork, with progress updates on WhatsApp.'],
+['Handover','Final check and clean-up, then we hand you the keys to a finished space.']];
+document.getElementById('stage').innerHTML=SCN.map((x,i)=>`<div class="scn${i?'':' act'}">${x}</div>`).join('');
+const fsl=document.getElementById('fsteps');
+fsl.innerHTML=STEPS.map(([t,d],i)=>`<li class="fs${i?'':' act'}"><span class="node">${i+1}</span><small>Step ${i+1} of 5</small><h3>${t}</h3><p>${d}</p><div class="fs-scn" aria-hidden="true">${SCN[i]}</div></li>`).join('');
+const fsEls=[...fsl.children],scns=[...document.querySelectorAll('.scn')];let fcur=0;
+const flowUpd=()=>{let a=0;const line=innerHeight*.55;fsEls.forEach((el,i)=>{if(el.getBoundingClientRect().top<line)a=i});
+ if(a!==fcur){fcur=a;fsEls.forEach((el,i)=>{el.classList.toggle('act',i===a);el.classList.toggle('done',i<a)});scns.forEach((x,i)=>x.classList.toggle('act',i===a))}
+ const r=fsl.getBoundingClientRect();fsl.style.setProperty('--fp',Math.min(1,Math.max(0,(line-r.top)/r.height)).toFixed(3))};
+fsl.addEventListener('click',e=>{const li=e.target.closest('.fs');if(li&&innerWidth>860)scrollTo({top:scrollY+li.getBoundingClientRect().top-innerHeight*.4,behavior:reduce?'auto':'smooth'})});
 // scroll: progress bar, hero parallax, process line
-const prog=document.getElementById('prog'),steps=document.querySelector('.steps'),hero=document.querySelector('.hero');
+const prog=document.getElementById('prog'),hero=document.querySelector('.hero');
 let ticking=false;
 const onScroll=()=>{ticking=false;const y=scrollY,max=document.documentElement.scrollHeight-innerHeight;
  prog.style.transform=`scaleX(${max>0?y/max:0})`;
  if(!reduce&&y<innerHeight*1.2)scene.style.transform=`translateY(${y*.12}px) scale(${1-Math.min(y,800)/8000})`;
- const r=steps.getBoundingClientRect(),sp=Math.min(1,Math.max(0,(innerHeight*.85-r.top)/(innerHeight*.5)));steps.style.setProperty('--sp',sp.toFixed(3));};
+ flowUpd();};
 addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});onScroll();
 // custom cursor (desktop only)
 const cur=document.getElementById('cur'),dot=document.getElementById('dot');
