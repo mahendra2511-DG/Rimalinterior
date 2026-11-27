@@ -240,6 +240,12 @@ footer p{opacity:.75;font-size:14px}
 .rot b{background:linear-gradient(110deg,#ffb56e 35%,#fff 50%,#ffb56e 65%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 3.5s linear infinite}
 @keyframes shine{from{background-position:100% 0}to{background-position:-150% 0}}
 .scene{will-change:transform}
+.l-head{transform-box:fill-box;transform-origin:40% 95%;animation:lHead 6s ease-in-out infinite}@keyframes lHead{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(4deg)}}
+.l-br{transform-box:fill-box;transform-origin:50% 100%;animation:lBr 3.6s ease-in-out infinite}@keyframes lBr{50%{transform:scaleY(1.012)}}
+.blink{transform-box:fill-box;transform-origin:50% 50%;animation:blink 4.6s infinite}@keyframes blink{0%,91%,100%{transform:scaleY(1)}94%{transform:scaleY(.1)}}
+.steam{animation:steam 2.6s ease-in infinite;opacity:0}@keyframes steam{0%{opacity:0;transform:translateY(4px)}35%{opacity:.85}100%{opacity:0;transform:translateY(-14px)}}
+.c-tail{transform-box:fill-box;transform-origin:0% 100%;animation:cTail 2.4s ease-in-out infinite alternate}@keyframes cTail{from{transform:rotate(-7deg)}to{transform:rotate(12deg)}}
+.c-head{transform-box:fill-box;transform-origin:50% 90%;animation:cHead 7s ease-in-out infinite}@keyframes cHead{0%,100%{transform:rotate(0)}35%,65%{transform:rotate(-10deg) translateY(-1px)}}
 .glow{animation:glow 3.6s ease-in-out infinite alternate}@keyframes glow{from{opacity:.08}to{opacity:.32}}
 .sway{transform-box:fill-box;transform-origin:50% 100%;animation:sway 4.5s ease-in-out infinite alternate}@keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
 .tw{animation:tw 2.8s ease-in-out infinite}@keyframes tw{0%,100%{opacity:.15}50%{opacity:1}}
@@ -403,6 +409,97 @@ const P={
  olive:{wall:'#e7e2d4',floor:'#a68b6c',sky1:'#f1c48b',sky2:'#9a5b4a',sofa:'#5d6b4a',acc:'#c98b3c',wood:'#5a3d2a'},
  bare:{wall:'#cfcac4',floor:'#a9a39c',sky1:'#dcdcdc',sky2:'#9fa4a8',sofa:'#999',acc:'#888',wood:'#888'}
 };
+const LADY=(()=>{
+let sd=11;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
+const f1=v=>v.toFixed(1);
+const fluff=(cx,cy,rx,ry,n,amp)=>{let d='';for(let i=0;i<=n;i++){const a=i/n*6.2832,x=cx+Math.cos(a)*rx,y=cy+Math.sin(a)*ry;if(!i){d+=`M${f1(x)} ${f1(y)}`;continue}const m=(i-.5)/n*6.2832,k=amp*(.55+rnd()*.9);d+=`Q${f1(cx+Math.cos(m)*(rx+k))} ${f1(cy+Math.sin(m)*(ry+k))} ${f1(x)} ${f1(y)}`}return d+'Z'};
+const furs=(cx,cy,rx,ry,n)=>Array.from({length:n},()=>{const a=rnd()*6.2832,r=.3+rnd()*.62,x=cx+Math.cos(a)*rx*r,y=cy+Math.sin(a)*ry*r,dx=Math.cos(a)*4.5,dy=Math.sin(a)*4.5+1.5;return `M${f1(x)} ${f1(y)}q${f1(dx/2+1.2)} ${f1(dy/2)} ${f1(dx)} ${f1(dy)}`}).join('');
+const pearls=Array.from({length:9},(_,i)=>{const t=i/8,x=-13+t*21,y=-99+Math.sin(t*Math.PI)*9;return `<circle cx="${f1(x)}" cy="${f1(y)}" r="1.7" fill="#fbf8f2" stroke="#ddd3c4" stroke-width=".4"/>`}).join('');
+const defs=`<defs>
+<linearGradient id="ldSkin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8dcc4"/><stop offset="1" stop-color="#e0ad8a"/></linearGradient>
+<linearGradient id="ldCard" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eab1ba"/><stop offset=".55" stop-color="#d08694"/><stop offset="1" stop-color="#a45a6b"/></linearGradient>
+<linearGradient id="ldSkirt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a5285"/><stop offset="1" stop-color="#1e2b4c"/></linearGradient>
+<linearGradient id="ldHair" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#dfe0e8"/><stop offset="1" stop-color="#a9adbd"/></linearGradient>
+<radialGradient id="ldBlush"><stop offset="0" stop-color="#ee8f92" stop-opacity=".6"/><stop offset="1" stop-color="#ee8f92" stop-opacity="0"/></radialGradient>
+<radialGradient id="ctFur" cx=".42" cy=".32" r=".75"><stop offset="0" stop-color="#ffffff"/><stop offset=".65" stop-color="#f2f3f7"/><stop offset="1" stop-color="#d3d7e2"/></radialGradient>
+<radialGradient id="ctEye" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#ffdc85"/><stop offset=".55" stop-color="#ec9a30"/><stop offset="1" stop-color="#9c5210"/></radialGradient>
+</defs>`;
+// ---- Persian cat (local coords, seat at y=0) ----
+const tail=[[34,-12,13],[46,-27,12.5],[54,-43,11.5],[56,-59,10],[50,-71,8]].map(([x,y,r])=>`<path d="${fluff(x,y,r,r*.92,13,3.2)}"/>`).join('');
+const cat=`<g transform="translate(237 221) scale(.47)">
+<ellipse cx="4" cy="3" rx="46" ry="7" fill="#0b2340" opacity=".22"/>
+<g class="c-tail" fill="url(#ctFur)" stroke="#cfd4df" stroke-width=".8">${tail}</g>
+<path d="${fluff(0,-30,41,31,28,5.5)}" fill="url(#ctFur)" stroke="#cfd4df" stroke-width=".9"/>
+<g fill="none" stroke="#dfe2ea" stroke-width="1.2" stroke-linecap="round">${'<path d="'+furs(2,-28,36,26,34)+'"/>'}</g>
+<path d="${fluff(-7,-44,27,22,20,4.2)}" fill="#fff" stroke="#e2e5ec" stroke-width=".7"/>
+<g fill="none" stroke="#e8eaf0" stroke-width="1" stroke-linecap="round"><path d="${furs(-7,-42,22,18,16)}"/></g>
+<path d="${fluff(-17,-3,10,6.5,9,1.8)}" fill="#fff" stroke="#d6dae4" stroke-width=".8"/><path d="${fluff(4,-3,10,6.5,9,1.8)}" fill="#fff" stroke="#d6dae4" stroke-width=".8"/>
+<path d="M-22 -1v-3M-17 -.5v-3.5M-12 -1v-3M-1 -1v-3M4 -.5v-3.5M9 -1v-3" stroke="#d6dae4" stroke-width=".8"/>
+<g class="c-head">
+<path d="M-31 -80C-37 -97-29-101-21-91Z" fill="url(#ctFur)" stroke="#cfd4df"/><path d="M-29.5 -83C-33 -93-28.5-95-24-90Z" fill="#f2b5c2"/>
+<path d="M13 -82C19 -99 11 -102 4 -93Z" fill="url(#ctFur)" stroke="#cfd4df"/><path d="M11.5 -85C15 -95 10.5 -97 6.5 -92Z" fill="#f2b5c2"/>
+<path d="${fluff(-8,-72,24,21,24,3.6)}" fill="url(#ctFur)" stroke="#cfd4df" stroke-width=".8"/>
+<g fill="none" stroke="#e3e6ed" stroke-width=".9" stroke-linecap="round"><path d="M-14 -88q1 3 0 6M-8 -90q0 3 0 6M-2 -88q-1 3 0 6M-22 -84q2 2 2 5M6 -84q-2 2-2 5"/></g>
+<path d="${fluff(-8,-60,29,13,20,3.2)}" fill="#fff" stroke="#e5e8ee" stroke-width=".6"/>
+<g class="blink" style="animation-delay:1.7s">
+<circle cx="-17.5" cy="-73.5" r="6" fill="url(#ctEye)" stroke="#7d420c" stroke-width=".6"/><ellipse cx="-19" cy="-75" rx="2.7" ry="3.4" fill="#140d08"/><circle cx="-16.6" cy="-76.4" r="1.5" fill="#fff"/><circle cx="-19.6" cy="-71.6" r=".7" fill="#fff" opacity=".8"/>
+<circle cx="1.5" cy="-73.5" r="6" fill="url(#ctEye)" stroke="#7d420c" stroke-width=".6"/><ellipse cx="0" cy="-75" rx="2.7" ry="3.4" fill="#140d08"/><circle cx="2.4" cy="-76.4" r="1.5" fill="#fff"/><circle cx="-.6" cy="-71.6" r=".7" fill="#fff" opacity=".8"/>
+</g>
+<path d="M-11.8 -68.6C-10.5 -66.5-9.6-66-8.8-65.4M-4.2 -68.6C-5.5 -66.5-6.4-66-7.2-65.4" stroke="#e2c9c2" stroke-width=".8" fill="none"/>
+<path d="M-10.6 -67.2h5.2c.6 0 .8.6.4 1l-2.2 2.2c-.3.3-.8.3-1.1 0l-2.2-2.2c-.4-.4-.2-1 .4-1Z" fill="#ea93a4"/><path d="M-8 -63.6v2M-8 -61.6c-1.6 1.8-3.6 1.6-4.6.2M-8 -61.6c1.6 1.8 3.6 1.6 4.6.2" stroke="#c49aa5" stroke-width=".85" fill="none" stroke-linecap="round"/>
+<g stroke="#cdd2dc" stroke-width=".55" opacity=".9"><path d="M-14 -62.5L-36 -65M-14 -61L-35 -59M-13.5 -59.6L-32 -54M-2 -62.5L20 -65M-2 -61L19 -59M-2.5 -59.6L16 -54"/></g>
+</g></g>`;
+// ---- Grandmother (local coords, seat at y=0) ----
+const lady=`<g transform="translate(166 221) scale(.5)">
+<ellipse cx="4" cy="2" rx="58" ry="8" fill="#0b2340" opacity=".25"/>
+<path d="M-26 24C-28 44-26 62-22 75H-10C-8 62-8 44-10 24Z" fill="url(#ldSkin)"/><path d="M8 24C6 44 8 62 12 75H25C27 62 27 44 25 24Z" fill="url(#ldSkin)"/>
+<path d="M-26 34C-20 38-14 38-10 34M8 34C14 38 20 38 25 34" stroke="#b98468" stroke-width="5" opacity=".28" fill="none"/>
+<path d="M-26 73C-28 81-16 83-5 82C0 81-2 75-8 73Z" fill="#7a3346"/><path d="M8 73C6 81 18 83 29 82C34 81 32 75 26 73Z" fill="#7a3346"/><path d="M-23 75.5h10M11 75.5h10" stroke="#a65a6e" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M-37 12C-39 20-39 28-37 35C-14 40 18 40 39 35C41 28 41 20 39 12C20 18-18 18-37 12Z" fill="#24345c"/>
+<path d="M-26 18C-27 24-27 30-26 36M-4 20C-4 26-4 32-4 38M18 19C19 25 19 31 18 37" stroke="#141e38" stroke-width="1.2" opacity=".5" fill="none"/>
+<path d="M-43 -16C-49 0-45 14-35 18C-20 22 24 22 39 18C49 14 51 0 45 -14C31 -22-27 -22-43 -16Z" fill="url(#ldSkirt)"/>
+<path d="M-37 -12C-21 -17 27 -17 41 -10C31 -5-25 -5-37 -12Z" fill="#fff" opacity=".13"/>
+<ellipse cx="-17" cy="11" rx="16" ry="7.5" fill="#fff" opacity=".07"/><ellipse cx="21" cy="11" rx="16" ry="7.5" fill="#fff" opacity=".07"/>
+<path d="M2 -6C2 2 2 10 2 18" stroke="#141e38" stroke-width="1.3" opacity=".45" fill="none"/>
+<g class="l-br">
+<path d="M-36 -14C-42 -50-36 -88-16 -100L8 -104C28 -98 38 -70 36 -14C14 -8-14 -8-36 -14Z" fill="url(#ldCard)"/>
+<path d="M-11 -100L-2 -76L8 -102Z" fill="#f8f1e6"/><path d="M-11 -100L-4 -86M8 -102L2 -86" stroke="#e6dccb" stroke-width="1"/>
+${pearls}
+<path d="M-10 -99C-8 -70-6 -40-4 -12" stroke="#9a5263" stroke-width="1.6" opacity=".7" fill="none"/>
+<circle cx="-6.5" cy="-64" r="1.6" fill="#f4e6d2"/><circle cx="-5.6" cy="-48" r="1.6" fill="#f4e6d2"/><circle cx="-4.8" cy="-32" r="1.6" fill="#f4e6d2"/>
+<path d="M-28 -70C-26 -60-26 -48-28 -40M24 -78C28 -66 30 -52 30 -40" stroke="#a45a6b" stroke-width="1.2" opacity=".5" fill="none"/>
+<path d="M-34 -86C-46 -70-48 -46-40 -32C-34 -24-22 -24-13 -28L-11 -38C-20 -38-28 -42-30 -50C-30 -62-26 -74-24 -82Z" fill="url(#ldCard)"/>
+<path d="M-38 -40C-33 -34-24 -33-15 -35" stroke="#94505f" stroke-width="1.2" opacity=".6" fill="none"/>
+<ellipse cx="-4" cy="-23.5" rx="14" ry="3.4" fill="#fff" stroke="#d9dee7" stroke-width=".8"/>
+<path d="M-13 -37L-12 -27C-11 -23.5 3 -23.5 4 -27L5 -37Z" fill="#fff" stroke="#d9dee7" stroke-width=".8"/><path d="M-12.6 -31.5H4.6" stroke="#d7b46a" stroke-width="1"/>
+<ellipse cx="-4" cy="-37" rx="9" ry="2.4" fill="#a45f30"/><path d="M5 -35C11 -35 11 -28 4 -29" stroke="#fff" stroke-width="2.2" fill="none"/><path d="M5 -35C11 -35 11 -28 4 -29" stroke="#d9dee7" stroke-width=".6" fill="none"/>
+<path d="M-19 -36C-15 -38-12 -36-12 -32C-12 -28-15 -27-18 -28C-21 -29-22 -34-19 -36Z" fill="url(#ldSkin)"/><path d="M-14 -34.5h2M-14 -31.5h2" stroke="#c9906f" stroke-width=".7"/>
+<g fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" opacity=".85"><path class="steam" d="M-7 -42q-3-5 0-10t0-10"/><path class="steam" style="animation-delay:1.2s" d="M-1 -42q3-5 0-10t0-10"/></g>
+<path d="M24 -94C40 -86 52 -70 62 -56C70 -48 80 -44 92 -42L92 -32C76 -32 62 -36 52 -44C42 -54 32 -66 26 -74Z" fill="url(#ldCard)"/>
+<path d="M88 -43L92 -42L92 -32L88 -32Z" fill="#a45a6b" opacity=".6"/>
+<path d="M90 -42C98 -45 106 -43 111 -38C113 -35 110 -32.5 106 -34C101 -31.5 95 -31 90 -32Z" fill="url(#ldSkin)"/><path d="M100 -40.5C103 -39 106 -37 108 -35M97 -39C100 -37 102 -35 103 -33.5" stroke="#c9906f" stroke-width=".7" fill="none"/>
+</g>
+<path d="M-8 -104C-8 -112-6 -118-2 -121L11 -121C13 -115 13 -108 10 -101Z" fill="url(#ldSkin)"/><path d="M-6 -106C-1 -104 5 -104 9 -106" stroke="#c9906f" stroke-width=".8" opacity=".6" fill="none"/>
+<g class="l-head">
+<path d="M-22 -138C-26 -160-12 -178 8 -178C26 -178 36 -168 38 -156C30 -160 22 -160 16 -156C8 -150 4 -140 4 -128C2 -118-6 -112-14 -114C-22 -118-22 -128-22 -138Z" fill="url(#ldHair)"/>
+<circle cx="-15" cy="-163" r="10.5" fill="url(#ldHair)"/><path d="M-22 -166C-18 -172-10 -170-9 -164M-21 -160C-17 -163-12 -162-10 -158" stroke="#a9adbd" stroke-width="1" fill="none" opacity=".8"/>
+<path d="M8 -164C22 -168 34 -162 38 -150C40 -146 42 -143 46 -140C47 -138 45 -136 42 -136C43 -133 42 -131 40 -130C41 -127 39 -124 37 -123C38 -119 35 -114 30 -112C24 -110 16 -112 10 -118C4 -124 2 -134 3 -146C4 -156 4 -160 8 -164Z" fill="url(#ldSkin)"/>
+<path d="M14 -116C20 -112 27 -111 31 -113" stroke="#d29c7a" stroke-width="1" opacity=".5" fill="none"/>
+<ellipse cx="8.5" cy="-136" rx="4.6" ry="6.6" fill="#e6b391"/><path d="M8 -140C10 -138 10 -134 8 -132" stroke="#c48c6c" stroke-width=".8" fill="none"/>
+<circle cx="8.5" cy="-127.6" r="2.3" fill="#fdfbf6" stroke="#d9d2c4" stroke-width=".5"/><circle cx="7.9" cy="-128.3" r=".7" fill="#fff"/>
+<path d="M4 -150C6 -166 20 -172 32 -166C36 -164 38 -160 38 -156C30 -162 20 -160 14 -154C10 -150 8 -144 6 -138Z" fill="url(#ldHair)"/>
+<g fill="none" stroke-linecap="round"><path d="M10 -164C18 -168 26 -168 32 -164M6 -156C10 -164 18 -166 26 -164M-16 -150C-18 -140-17 -128-12 -118M-8 -170C-14 -164-18 -154-18 -144" stroke="#fff" stroke-width="1.1" opacity=".9"/><path d="M8 -160C14 -165 22 -166 29 -163M-12 -158C-14 -146-13 -132-9 -122M20 -170C28 -170 34 -166 36 -161" stroke="#aeb2c2" stroke-width=".9" opacity=".8"/></g>
+<path d="M25.5 -153.5C29.5 -156.5 34.5 -156.5 38 -153" stroke="#bfc2cf" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+<g class="blink"><path d="M27 -146C29 -149.2 34 -149.2 36.2 -146.2C34 -143.8 29 -143.4 27 -146Z" fill="#fff"/><circle cx="33.4" cy="-147.2" r="2.1" fill="#4a3426"/><circle cx="34" cy="-147.9" r=".7" fill="#fff"/></g>
+<path d="M26.6 -146.1C29 -150.2 34 -150.2 36.6 -146.6" stroke="#6b4a3a" stroke-width="1.25" fill="none" stroke-linecap="round"/>
+<path d="M37.8 -145.2l3.2-1.2M37.8 -143.6l3.2.4" stroke="#b98468" stroke-width=".7" opacity=".6"/>
+<ellipse cx="32" cy="-146" rx="7.2" ry="5.6" fill="#fff" fill-opacity=".16" stroke="#c9a15b" stroke-width="1.1"/><path d="M24.9 -147.2L10.5 -140.5" stroke="#c9a15b" stroke-width="1"/>
+<ellipse cx="30" cy="-135.5" rx="7.5" ry="4.8" fill="url(#ldBlush)"/>
+<path d="M38.5 -138.5C35.5 -134.5 35.4 -131.5 37.2 -129.2" stroke="#c48c6c" stroke-width=".9" opacity=".55" fill="none"/>
+<path d="M36.8 -131.6C39 -132.8 41.2 -132.8 42.4 -131.6C40.4 -130.4 38.6 -130.4 36.8 -131.6Z" fill="#cf7480"/><path d="M36.2 -130.6C38.8 -129.3 41 -129.6 42.4 -131.4" stroke="#a9505c" stroke-width="1.2" fill="none" stroke-linecap="round"/><path d="M36.3 -130.8l-1.4-1.2" stroke="#a9505c" stroke-width="1" stroke-linecap="round"/>
+</g></g>`;
+return `<g aria-label="Grandmother with her white Persian cat">${defs}${cat}${lady}</g>`;
+})();
 let uid=0;
 const LIGHTS=[[154,166],[159,176],[154,188],[171,158],[171,172],[198,130],[198,150],[201,170],[198,190],[213,148],[217,162],[213,178],[230,172],[237,184],[249,165],[249,180]];
 function room(kind,c,par){
@@ -418,6 +515,7 @@ function room(kind,c,par){
  const rug=`<ellipse cx="200" cy="268" rx="150" ry="20" fill="${c.acc}" opacity=".35"/>`;
  let f='';
  if(kind==='living')f=rug+`<rect x="88" y="200" width="224" height="52" rx="16" fill="${c.sofa}"/><rect x="88" y="186" width="224" height="34" rx="14" fill="${c.sofa}" style="filter:brightness(.88)"/><rect x="104" y="196" width="40" height="24" rx="8" fill="${c.acc}"/><rect x="256" y="196" width="40" height="24" rx="8" fill="#e9d6b8"/><rect x="96" y="250" width="6" height="12" fill="${c.wood}"/><rect x="298" y="250" width="6" height="12" fill="${c.wood}"/><ellipse cx="200" cy="270" rx="44" ry="8" fill="${c.wood}"/><rect x="194" y="256" width="12" height="14" fill="${c.wood}"/><circle cx="190" cy="262" r="5" fill="#fff"/>`+plant(340)+lamp(58);
+ if(kind==='living'&&par)f+=LADY;
  if(kind==='bedroom')f=`<rect x="110" y="150" width="180" height="70" rx="12" fill="${c.wood}"/><rect x="100" y="210" width="200" height="46" rx="10" fill="#fbf5ec"/><rect x="100" y="230" width="200" height="30" rx="8" fill="${c.sofa}"/><rect x="122" y="196" width="60" height="22" rx="10" fill="#fff"/><rect x="218" y="196" width="60" height="22" rx="10" fill="#fff"/><rect x="60" y="222" width="34" height="38" rx="4" fill="${c.wood}"/><rect x="306" y="222" width="34" height="38" rx="4" fill="${c.wood}"/><line x1="77" y1="0" x2="77" y2="186" stroke="${c.wood}"/><ellipse cx="77" cy="195" rx="14" ry="10" fill="${c.acc}"/><line x1="323" y1="0" x2="323" y2="186" stroke="${c.wood}"/><ellipse cx="323" cy="195" rx="14" ry="10" fill="${c.acc}"/>`;
  if(kind==='kitchen')f=`<rect x="20" y="160" width="100" height="100" fill="${c.wood}"/><rect x="280" y="160" width="100" height="100" fill="${c.wood}"/><rect x="20" y="40" width="100" height="70" fill="${c.sofa}" opacity=".9"/><rect x="280" y="40" width="100" height="70" fill="${c.sofa}" opacity=".9"/><rect x="20" y="156" width="100" height="6" fill="#fff"/><rect x="280" y="156" width="100" height="6" fill="#fff"/><rect x="110" y="218" width="180" height="56" rx="4" fill="${c.sofa}"/><rect x="104" y="212" width="192" height="10" rx="3" fill="#f7f3ee"/>${[150,200,250].map(x=>`<line x1="${x}" y1="0" x2="${x}" y2="70" stroke="${c.wood}"/><path d="M${x-12} 84a12 12 0 0 1 24 0Z" fill="${c.acc}"/>`).join('')}<rect x="130" y="250" width="10" height="34" fill="${c.wood}"/><rect x="260" y="250" width="10" height="34" fill="${c.wood}"/>`;
  if(kind==='office')f=`<rect x="20" y="60" width="90" height="190" fill="none" stroke="${c.wood}" stroke-width="5"/>${[110,160,210].map(y=>`<line x1="20" y1="${y}" x2="110" y2="${y}" stroke="${c.wood}" stroke-width="4"/>`).join('')}<rect x="30" y="88" width="12" height="20" fill="${c.acc}"/><rect x="46" y="92" width="10" height="16" fill="${c.sofa}"/><rect x="70" y="140" width="26" height="18" fill="${c.acc}"/><rect x="160" y="222" width="200" height="10" rx="3" fill="${c.wood}"/><rect x="170" y="232" width="8" height="40" fill="${c.wood}"/><rect x="342" y="232" width="8" height="40" fill="${c.wood}"/><rect x="230" y="184" width="62" height="38" rx="3" fill="#1d1d1d"/><rect x="256" y="222" width="10" height="4" fill="#333"/><path d="M215 236h50v26h-50Z" fill="${c.sofa}"/><rect x="215" y="210" width="50" height="30" rx="8" fill="${c.sofa}" style="filter:brightness(.85)"/>`+plant(380);
