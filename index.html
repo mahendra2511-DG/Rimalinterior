@@ -78,6 +78,22 @@ nav .btn{min-height:42px;padding:0 18px}
 /* services */
 .svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:44px}
 .svc .spot{padding:24px;display:flex;flex-direction:column}.svc h3{font-size:21px}
+.svcband{background:radial-gradient(700px 420px at 8% 0%,color-mix(in srgb,#2f7fc1 13%,transparent),transparent 70%),radial-gradient(700px 460px at 96% 100%,color-mix(in srgb,#f39a4a 15%,transparent),transparent 70%),var(--bg)}
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+.sv{isolation:isolate;border-color:color-mix(in srgb,var(--c1) 22%,var(--line));transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s,border-color .3s}
+.sv:hover{transform:translateY(-6px);border-color:transparent;box-shadow:0 26px 44px -22px color-mix(in srgb,var(--c1) 70%,transparent)}
+.sv::before{background:radial-gradient(340px circle at var(--x,50%) var(--y,0%),color-mix(in srgb,var(--c1) 17%,transparent),transparent 60%)}
+.sv::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.6px;background:conic-gradient(from var(--a),var(--c1),var(--c2),transparent 35%,transparent 65%,var(--c1));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .4s;animation:spinb 3s linear infinite;pointer-events:none}
+.sv:hover::after{opacity:1}@keyframes spinb{to{--a:360deg}}
+.sv .it{position:relative;width:60px;height:60px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:0 12px 22px -10px var(--c1),inset 0 1px 0 rgba(255,255,255,.45);margin-bottom:20px;transition:transform .55s cubic-bezier(.3,1.7,.5,1)}
+.sv .it::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(160deg,rgba(255,255,255,.35),transparent 45%);pointer-events:none}
+.sv .it svg{width:34px;height:34px;color:#fff;margin:0;stroke-width:1.9}
+.sv:hover .it{transform:translateY(-5px) rotate(-8deg) scale(1.08)}
+.sv .wm{position:absolute;right:-22px;bottom:-22px;width:130px;height:130px;color:var(--c1);opacity:.07;transition:opacity .6s,transform .8s cubic-bezier(.2,.8,.2,1);pointer-events:none;z-index:-1}
+.sv .wm svg{width:100%;height:100%;margin:0;color:inherit}
+.sv:hover .wm{opacity:.15;transform:rotate(-12deg) scale(1.12)}
+.sv .tags span{background:color-mix(in srgb,var(--c1) 14%,transparent);color:color-mix(in srgb,var(--c1) 62%,var(--ink))}
+@media(max-width:520px){.svc .sv{display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:16px;padding:20px 18px}.sv .it{width:56px;height:56px;margin:0;grid-row:span 3}.sv .tags{grid-column:2;padding-top:10px}.sv p{margin-top:4px}.sv .wm{width:96px;height:96px}}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:16px}.tags span{font-size:13px;font-weight:600;padding:4px 10px;border-radius:99px;background:color-mix(in srgb,var(--org) 16%,transparent);color:var(--ink)}
 .spot{position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px;overflow:hidden;transition:transform .3s,border-color .3s}
 .spot::before{content:"";position:absolute;inset:0;background:radial-gradient(360px circle at var(--x,50%) var(--y,0%),color-mix(in srgb,var(--teal) 16%,transparent),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
@@ -246,7 +262,7 @@ footer p{opacity:.75;font-size:14px}
   <p class="note">Sample figures for the demo; replace with your own.</p>
 </div></section>
 
-<section class="band" id="services" style="padding-top:0"><div class="wrap">
+<section class="band svcband" id="services"><div class="wrap">
   <h2 class="rev">Our services</h2>
   <p class="lead rev">Complete interior and fit-out works for villas, apartments, offices, shops and restaurants across the UAE.</p>
   <div class="cta rev" style="margin-top:20px"><a class="btn pri mag" href="#contact">Get a quote for any service</a></div>
@@ -402,7 +418,8 @@ const SVC=[
  ['Wallpaper, curtains and blinds','Finishing touches for every room','<path d="M3 3h18M5 3v15c2 0 3-2 3-6V3M19 3v15c-2 0-3-2-3-6V3"/><path d="M5 21h14"/>',['Wallpaper','Curtains','Blinds']],
  ['Stickers','Glass and wall stickers','<path d="M4 4h16v9l-7 7H4Z"/><path d="M13 20v-5a2 2 0 0 1 2-2h5"/>',['Glass','Wall']],
  ['Woodwork','All kinds of residential and commercial','<path d="M4 9h16v11H4z"/><path d="M4 14.5h16M12 9v11M9.5 12h0M14.5 12h0M9.5 17.5h0M14.5 17.5h0"/><path d="M7 9V5h10v4"/>',['Residential','Commercial']]];
-document.getElementById('svc').innerHTML=SVC.map(([t,d,i,tags])=>`<article class="spot rev">${ic(i)}<h3>${t}</h3><p>${d}</p><div class="tags">${tags.map(x=>`<span>${x}</span>`).join('')}</div></article>`).join('');
+const HUE=[['#2f7fc1','#5fb8f5'],['#f08a3c','#ffc078'],['#1597b8','#4fd1e0'],['#e9a21f','#ffd36b'],['#3d5bd1','#7b95ff'],['#e8604a','#ff9a7a']];
+document.getElementById('svc').innerHTML=SVC.map(([t,d,i,tags],k)=>{const[a,b]=HUE[k%6];return `<article class="spot sv rev" style="--c1:${a};--c2:${b}"><div class="wm" aria-hidden="true">${ic(i)}</div><div class="it">${ic(i)}</div><h3>${t}</h3><p>${d}</p><div class="tags">${tags.map(x=>`<span>${x}</span>`).join('')}</div></article>`}).join('');
 // portfolio
 const proj=[['villa','living',P.brand,'Palm Jumeirah villa','Modern Arabic · 7,800 sq.ft'],['apartment','bedroom',P.sand,'Marina penthouse suite','Soft minimal · 2,400 sq.ft'],['villa','majlis',P.olive,'Emirates Hills majlis','Contemporary majlis · 1,100 sq.ft'],['apartment','kitchen',P.teal,'Downtown apartment kitchen','Open kitchen · 1,650 sq.ft'],['office','office',P.night,'Business Bay office','Office fit-out · 5,200 sq.ft'],['villa','dining',P.teal,'Dubai Hills family villa','Warm luxury · 5,900 sq.ft']];
 const cats=[['all','All'],['villa','Villas'],['apartment','Apartments'],['office','Offices']];
